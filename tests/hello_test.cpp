@@ -5,6 +5,15 @@
 
 #include "../src/hello.hpp"
 
-TEST_CASE( "it returns Hello World" ) {
-    REQUIRE( hello() == "Hello World!" );
+TEST_CASE( "it is case insensitive" ) {
+    REQUIRE( strcmp_case_insensitive("ABC", "abc") == 0 );
+}
+TEST_CASE( "it returns -1" ) {
+    REQUIRE( strcmp_case_insensitive("abc", "xyz") == -1 );
+}
+TEST_CASE( "it returns equal" ) {
+    REQUIRE( strcmp_case_insensitive("abc", "abc") == 0 );
+}
+TEST_CASE( "it returns 1" ) {
+    REQUIRE( strcmp_case_insensitive("xyz", "abc") == 1 );
 }
